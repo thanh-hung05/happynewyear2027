@@ -26,6 +26,7 @@ new-year-2027/
     │   ├── config.js
     │   └── particles.js
     └── music/
+        ├── happy-new-year.mp3
         └── README.txt
 ```
 
