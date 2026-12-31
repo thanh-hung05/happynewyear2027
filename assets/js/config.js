@@ -60,18 +60,18 @@ window.NEW_YEAR_CONFIG = {
     salutationWithRecipient: "Gửi {name},",
     salutationFallback: "Gửi cậu,",
     paragraphs: [
-      "Nhân dịp năm mới, chúc {name} luôn xinh đẹp, rạng rỡ, tràn đầy năng lượng tích cực và đạt được thật nhiều kết quả lớn trong học tập cũng như cuộc sống.",
-      "Mong rằng năm mới sẽ mang đến cho {name} thật nhiều niềm vui, những cơ hội tuyệt vời và những điều tốt đẹp bất ngờ. Chúc mọi dự định mà {name} đang ấp ủ đều sẽ trở thành hiện thực, mọi khó khăn đều sớm qua đi và mỗi ngày đều có thật nhiều lý do để mỉm cười.",
-      "Hy vọng rằng trong năm 2027, {name} sẽ có thêm thật nhiều kỷ niệm đẹp, gặp được những người chân thành và luôn được yêu thương, trân trọng.",
-      "À, có một điều nho nhỏ mà {sender} muốn gửi gắm: Mong rằng năm nay, chúng ta sẽ có thêm nhiều cơ hội được trò chuyện, quan tâm và hiểu nhau hơn. Biết đâu năm 2027 lại mang đến những điều thật đặc biệt thì sao?",
-      "Chúc {name} một năm mới thật tuyệt vời! 💙"
+      "Nhân dịp năm mới, chúc Phương luôn xinh đẹp nè, rạng rỡ nè, tràn đầy năng lượng tích cực và đạt được thật nhiều kết quả lớn trong học tập và mọi điều mà P mong muốn",
+      "Mong rằng năm mới sẽ mang đến cho Phương thật nhiều niềm vui, những cơ hội tuyệt vời và những điều tốt đẹp bất ngờ. Sẽ có thêm thật nhiều lí do để cười thật tươi cho ai đó ngắm hihi.",
+      "Hy vọng rằng trong năm 2027, Phương sẽ có thêm thật nhiều kỷ niệm đẹp, gặp được những người chân thành và luôn được yêu thương, trân trọng.",
+      "Và Hưng có một điều nho nhỏ mình muốn gửi gắm cho bạn: Mong rằng năm nay, chúng mình sẽ có thêm nhiều cơ hội được trò chuyện, quan tâm và hiểu bạn nhiều hơn nữa. Biết đâu năm 2027 lại mang đến những điều thật đặc biệt thì sao nhỉ hihi??",
+      "Chúc Baby một năm mới thật tuyệt vời! ❤️"
     ],
-    closingLine: "Happy New Year 2027!",
+    closingLine: "Happy New Year 2027! hihi",
     signaturePrefix: "From:",
     signatureFallback: "Someone who wishes you happiness"
   },
 
-  // Kỷ niệm nhỏ 2026 (6 ảnh kỷ niệm, hiển thị sạch không kèm lời nhắn dưới ảnh)
+  // Kỷ niệm nhỏ 2026 (7 ảnh kỷ niệm, hiển thị sạch không kèm lời nhắn dưới ảnh)
   memoriesSection: {
     title: "Những Mảnh Ghép Dễ Thương Của 2026",
     subtitle: "Một vài khoảnh khắc nhỏ còn đọng lại trước thềm năm mới...",
@@ -99,6 +99,10 @@ window.NEW_YEAR_CONFIG = {
       {
         src: "./assets/images/memory-locket-3.jpg",
         alt: "Khoảnh khắc 10 giờ 42 sáng"
+      },
+      {
+        src: "./assets/images/memory-tiktok-2026.jpg",
+        alt: "Tổng kết nhãn dán TikTok 2026"
       }
     ]
   },

@@ -1462,31 +1462,19 @@ body.scene-dimmed .sky-dimmer {
   line-height: 1.2;
 }
 
-/* ---------- MEMORIES PHOTO GALLERY (3 UPLOADED PHOTOS) ---------- */
+/* ---------- MEMORIES PHOTO GALLERY ---------- */
 
 .memories-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 22px;
-}
-
-@media (max-width: 900px) {
-  .memories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
-@media (max-width: 580px) {
-  .memories-grid {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-    margin: 0 auto;
-  }
 }
 
 .memory-card {
   position: relative;
+  flex: 0 1 calc((100% - 44px) / 3);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-md);
@@ -1498,6 +1486,25 @@ body.scene-dimmed .sky-dimmer {
     transform 0.38s var(--ease-out-expo),
     border-color 0.3s ease,
     box-shadow 0.38s var(--ease-out-expo);
+}
+
+@media (max-width: 900px) {
+  .memories-grid {
+    gap: 18px;
+  }
+  .memory-card {
+    flex: 0 1 calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 580px) {
+  .memories-grid {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .memory-card {
+    flex: 1 1 100%;
+  }
 }
 
 .memory-card:hover {

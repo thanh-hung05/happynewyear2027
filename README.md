@@ -19,7 +19,8 @@ new-year-2027/
     │   ├── memory-gift-desk.jpg
     │   ├── memory-locket-1.jpg
     │   ├── memory-locket-2.jpg
-    │   └── memory-locket-3.jpg
+    │   ├── memory-locket-3.jpg
+    │   └── memory-tiktok-2026.jpg
     ├── js/
     │   ├── app.js
     │   ├── config.js
