@@ -34,9 +34,9 @@ new-year-2027/
 
 1. Mở file `assets/js/config.js` để tùy chỉnh:
    - `senderName`, `recipientName` (để trống `""` nếu muốn dùng xưng hô `"cậu – mình"`).
-   - `security.requirePassword` và `security.acceptedPasswords` (mặc định: `2027`).
+   - `security.requirePassword` và `security.acceptedPasswords` (mặc định: `05072011` – sinh nhật Phương).
    - `letter`, `memoriesSection`, `wishes`, `interactive`, `ending`.
-2. Đặt file nhạc Happy New Year của bạn vào `assets/music/happy-new-year.mp3` (hoặc đổi `music.src` trong `assets/js/config.js`). Nhạc mặc định tắt và chỉ phát khi người nhận chủ động bật hoặc chọn phát lúc mở khóa.
+2. Nhạc nền đã được cấu hình sẵn tại `assets/music/happy-new-year.mp3` (`music.playOnUnlock: true`) để tự động cất lên ngay khi nhập đúng mật khẩu mở quà (và vẫn có nút bật/tắt ở góc trên bên phải).
 
 ## Chạy trực tiếp trên máy
 

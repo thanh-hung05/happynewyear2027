@@ -19,19 +19,21 @@ window.NEW_YEAR_CONFIG = {
   // Đặt requirePassword: false nếu muốn mở thẳng sau khi mở phong bì.
   security: {
     requirePassword: true,
-    acceptedPasswords: ["2027", "haphuong", "ha phuong", "0101"],
-    hintText: "Gợi ý: Năm mới chúng ta sắp bước sang (4 chữ số: 2027) ✨",
-    placeholder: "Nhập mật mã (vd: 2027)..."
+    acceptedPasswords: ["05072011"],
+    hintText: "Gợi ý: Sinh nhật của Phương (8 chữ số: DDMMYYYY) 🎂✨",
+    errorText: "Mật mã chưa đúng rồi, thử lại nhé (Gợi ý: Sinh nhật của Phương) ✨",
+    placeholder: "Nhập ngày sinh của Phương..."
   },
 
   // Mốc đếm ngược (Giờ Việt Nam UTC+7)
   targetDateISO: "2027-01-01T00:00:00+07:00",
 
-  // Nhạc nền (mặc định tắt, chỉ phát khi người dùng chủ động bật)
+  // Nhạc nền (bắt buộc tự động phát ngay khi nhập đúng mật khẩu)
   music: {
     src: "./assets/music/happy-new-year.mp3",
     title: "Happy New Year",
-    volume: 0.55
+    volume: 0.55,
+    playOnUnlock: true
   },
 
   // Màn hình mở đầu

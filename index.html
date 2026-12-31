@@ -79,8 +79,8 @@
     </button>
   </div>
 
-  <!-- Hidden Audio Element (Muted/Paused by default) -->
-  <audio id="bg-music" preload="metadata" loop></audio>
+  <!-- Hidden Audio Element (Starts automatically when password is unlocked) -->
+  <audio id="bg-music" preload="auto" loop></audio>
 
   <!-- ======================================================================
        STAGE 1 & 2: OPENING OCEAN ENVELOPE
@@ -141,7 +141,7 @@
       </div>
 
       <h2 class="unlock-title">Mở khóa điều ước 2027</h2>
-      <p id="unlock-hint" class="unlock-hint">Gợi ý: Năm mới chúng ta sắp bước sang ✨</p>
+      <p id="unlock-hint" class="unlock-hint">Gợi ý: Sinh nhật của Phương 🎂✨</p>
 
       <form id="unlock-form" class="unlock-form" novalidate>
         <div id="unlock-input-wrap" class="unlock-input-wrap">
@@ -149,17 +149,12 @@
             id="unlock-input"
             class="unlock-input"
             type="text"
-            inputmode="text"
+            inputmode="numeric"
             autocomplete="off"
-            placeholder="Nhập mật mã..."
+            placeholder="Nhập ngày sinh của Phương..."
             aria-label="Nhập mật mã mở quà"
           />
         </div>
-
-        <label class="unlock-audio-opt">
-          <input id="unlock-music-opt" type="checkbox" />
-          <span>Phát nhạc nền khi mở khóa 🎵</span>
-        </label>
 
         <div id="unlock-error" class="unlock-error" role="status" aria-live="polite"></div>
 

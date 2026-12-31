@@ -63,7 +63,6 @@
     unlockForm: document.getElementById("unlock-form"),
     unlockInputWrap: document.getElementById("unlock-input-wrap"),
     unlockInput: document.getElementById("unlock-input"),
-    unlockMusicOpt: document.getElementById("unlock-music-opt"),
     unlockError: document.getElementById("unlock-error"),
 
     stageCelebration: document.getElementById("stage-celebration"),
@@ -132,6 +131,8 @@
     reducedMotion: prefersReduced,
     audioPlaying: false,
     audioAvailable: true,
+    userMuted: false,
+    autoplayBlocked: false,
     stageTimers: [],
     countdownRaf: null,
     lastCountdownSecond: -1,
@@ -344,7 +345,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     AUDIO SYSTEM (Muted by default, graceful fallback if missing/blocked)
+     AUDIO SYSTEM (Starts automatically when unlocked with correct password)
      -------------------------------------------------------------------------- */
   function setupAudio() {
     const src = cfg.music?.src || "./assets/music/happy-new-year.mp3";
@@ -358,6 +359,8 @@
 
     els.bgMusic.addEventListener("play", () => {
       state.audioPlaying = true;
+      state.autoplayBlocked = false;
+      els.btnAudio.classList.remove("needs-attention");
       updateAudioUI();
     });
 
@@ -379,10 +382,13 @@
     }
     try {
       await els.bgMusic.play();
+      state.autoplayBlocked = false;
       els.btnAudio.classList.remove("needs-attention");
       return true;
     } catch (_err) {
+      state.autoplayBlocked = true;
       els.btnAudio.classList.add("needs-attention");
+      updateAudioUI();
       if (showFeedbackOnFail) {
         showToast("Trình duyệt chưa cho phát tự động — hãy nhấn nút Nhạc ở góc phải nhé 🎵");
       }
@@ -392,9 +398,11 @@
 
   function toggleAudio() {
     if (state.audioPlaying) {
+      state.userMuted = true;
       els.bgMusic.pause();
       showToast("Đã tắt nhạc nền");
     } else {
+      state.userMuted = false;
       tryPlayAudio(true);
     }
   }
@@ -404,8 +412,12 @@
     els.btnAudio.classList.toggle("is-active", state.audioPlaying);
     if (!state.audioAvailable) {
       els.audioLabel.textContent = "Nhạc: Chưa có file";
+    } else if (state.audioPlaying) {
+      els.audioLabel.textContent = "Nhạc: Đang phát";
+    } else if (state.autoplayBlocked && !state.userMuted) {
+      els.audioLabel.textContent = "Nhạc: Chạm để bật";
     } else {
-      els.audioLabel.textContent = state.audioPlaying ? "Nhạc: Đang phát" : "Nhạc: Tắt";
+      els.audioLabel.textContent = "Nhạc: Tắt";
     }
   }
 
@@ -487,7 +499,7 @@
     if (state.currentStage !== "unlock") return;
 
     const raw = els.unlockInput.value.trim().toLowerCase();
-    const accepted = (cfg.security?.acceptedPasswords || ["2027"]).map((p) => String(p).toLowerCase());
+    const accepted = (cfg.security?.acceptedPasswords || ["05072011"]).map((p) => String(p).toLowerCase());
 
     if (accepted.includes(raw)) {
       state.currentStage = "unlocked";
@@ -495,7 +507,9 @@
       els.unlockLockSvg.setAttribute("hidden", "true");
       els.unlockHeartSvg.removeAttribute("hidden");
 
-      if (els.unlockMusicOpt.checked) {
+      // Mandatory music start immediately on valid password submit (direct user gesture)
+      state.userMuted = false;
+      if (!state.audioPlaying) {
         tryPlayAudio(true);
       }
 
@@ -506,7 +520,8 @@
       els.unlockInputWrap.classList.remove("is-error");
       void els.unlockInputWrap.offsetWidth; // trigger shake restart cleanly
       els.unlockInputWrap.classList.add("is-error");
-      els.unlockError.textContent = "Mật mã chưa đúng rồi, thử lại nhé (Gợi ý: 2027) ✨";
+      els.unlockError.textContent =
+        cfg.security?.errorText || "Mật mã chưa đúng rồi, thử lại nhé (Gợi ý: Sinh nhật của Phương) ✨";
       els.unlockError.classList.add("is-visible");
       els.unlockInput.focus();
     }
